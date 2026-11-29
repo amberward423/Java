@@ -13,6 +13,9 @@ import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
+import java.util.ArrayList;
+
 public class CurrencyConverterView {
     private TextField amountField;
     private Button convertButton;
@@ -39,11 +42,21 @@ public class CurrencyConverterView {
         instruct2.setText("2.) Select the currency you're converting from and the currency you're converting to.");
         instruct3.setText("3.) Click Convert to display the result.");
 
+        ArrayList<Currency> currencies = new ArrayList<>();
+        currencies.addAll(controller.getCurrencies());
         sourceCurrency = new ComboBox<>();
-        sourceCurrency.getItems().addAll(controller.getCurrencies());
-
         targetCurrency = new ComboBox<>();
-        targetCurrency.getItems().addAll(controller.getCurrencies());
+
+
+        if (!currencies.isEmpty()){
+            sourceCurrency.getItems().addAll(currencies);
+            targetCurrency.getItems().addAll(currencies);
+
+        }else{
+            convertedamount.setText("The application couldn't load the currencies from the database.");
+        }
+
+
 
         VBox root = new VBox();
         root.getChildren().add(title);
@@ -55,6 +68,9 @@ public class CurrencyConverterView {
         root.getChildren().add(targetCurrency);
         root.getChildren().add(convertButton);
         root.getChildren().add(convertedamount);
+
+
+
 
         convertButton.setOnAction(new EventHandler<ActionEvent>() {
             public void handle(ActionEvent event) {
@@ -75,8 +91,12 @@ public class CurrencyConverterView {
                 Currency source = sourceCurrency.getValue();
                 Currency target = targetCurrency.getValue();
 
-                double meaning = controller.convertCurrency(amount, source, target);
-                convertedamount.setText(String.valueOf(meaning));
+                double meaning = 0;
+                try {
+                    meaning = controller.convertCurrency(amount, source, target);
+                    convertedamount.setText(String.valueOf(meaning));
+                } catch (SQLException e) {
+                    convertedamount.setText("Database error. Please try again.");                }
             }
         });
 

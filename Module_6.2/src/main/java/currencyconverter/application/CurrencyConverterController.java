@@ -12,8 +12,10 @@ public class CurrencyConverterController {
     public CurrencyConverterController(){
 
     }
-    public double convertCurrency(double amount, Currency source, Currency target){
-       double newAmount =  currencyConverter.convert(amount,source,target);
+    public double convertCurrency(double amount, Currency source, Currency target)throws SQLException{
+       double fromRate = getExchangeRate(source.getAbbreviation());
+       double toRate = getExchangeRate(target.getAbbreviation());
+       double newAmount = currencyConverter.convert(amount, fromRate, toRate);
         return newAmount;
     }
     public Currency getCurrency(String abbreviation){
@@ -27,6 +29,17 @@ public class CurrencyConverterController {
 
 
     public ArrayList<Currency> getCurrencies(){
-        return currencyConverter.getCurrencies();
+        try{
+            return currencyDao.getAllCurrencies();
+        } catch (SQLException e) {
+            ArrayList<Currency> currencies = new ArrayList<>();
+             e.printStackTrace();
+            return currencies;
+
+        }
     }
+    public double getExchangeRate(String abbreviation)throws SQLException {
+            return currencyDao.getExchangeRate(abbreviation);
+    }
+
 }
