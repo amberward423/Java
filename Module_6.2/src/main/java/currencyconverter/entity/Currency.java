@@ -6,10 +6,10 @@ import jakarta.persistence.Id;
 @Entity
 public class Currency {
     @Id
-  private String abbreviation;
-  private String name;
+    private String abbreviation;
+    private String name;
     @Column(name = "rate")
-  private double exchangeRate;
+    private double exchangeRate;
     public Currency(String abbreviation, String name, double exchangeRate){
         this.abbreviation = abbreviation;
         this.name = name;
@@ -44,7 +44,7 @@ public class Currency {
     }
 
     @Override
-   public String toString(){
+    public String toString(){
         return getAbbreviation() + "-" + getName();
     }
 }
