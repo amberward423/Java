@@ -2,6 +2,9 @@ package currencyconverter.dao;
 import java.sql.Connection;
 import currencyconverter.datasource.MariaDbConnection;
 import currencyconverter.entity.Currency;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import currencyconverter.datasource.MariaDbJpaConnection;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -24,18 +27,17 @@ public class CurrencyDao {
     }
 
     public ArrayList<Currency> getAllCurrencies() throws SQLException {
-        ArrayList<Currency> currencies = new ArrayList<>();
-        String sql = "SELECT rate,name,abbreviation FROM currency";
-        try (Connection connection = MariaDbConnection.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
-            try (ResultSet rs = ps.executeQuery()) {
-                while(rs.next() == true){
-                    Currency currency = new Currency(rs.getString("abbreviation"), rs.getString("name"), rs.getDouble("rate"));
-                    currencies.add(currency);
-                }
-            }
 
-            }
-        return currencies;
+        var entityManager= MariaDbJpaConnection.getEntityManager();
+        try{
+            var query = entityManager.createQuery("SELECT currency FROM Currency currency", Currency.class);
+            ArrayList<Currency> currencies = new ArrayList<Currency>();
+            currencies.addAll(query.getResultList());
+            return currencies;
+        }
+        finally {
+            entityManager.close();
+        }
     }
 
     public double getExchangeRate(String abbreviation)throws SQLException{
@@ -49,6 +51,15 @@ public class CurrencyDao {
                 throw new SQLException("Currency abbreviation not found");
             }
         }
+
+    }
+    public void addCurrency(Currency currency){
+        EntityManager entityManager = MariaDbJpaConnection.getEntityManager();
+        var transaction = entityManager.getTransaction();
+        transaction.begin();
+        entityManager.persist(currency);
+        transaction.commit();
+        entityManager.close();
 
     }
 

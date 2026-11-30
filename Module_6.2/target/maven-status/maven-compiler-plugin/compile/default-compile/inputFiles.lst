@@ -1,7 +1,9 @@
 /Users/amberward/Desktop/Web_dev/Java/hello_world/Module_6.2/src/main/java/currencyconverter/CurrencyConverter.java
 /Users/amberward/Desktop/Web_dev/Java/hello_world/Module_6.2/src/main/java/currencyconverter/CurrencyConverterView.java
+/Users/amberward/Desktop/Web_dev/Java/hello_world/Module_6.2/src/main/java/currencyconverter/JpaConnectionTest.java
 /Users/amberward/Desktop/Web_dev/Java/hello_world/Module_6.2/src/main/java/currencyconverter/application/CurrencyConverterController.java
 /Users/amberward/Desktop/Web_dev/Java/hello_world/Module_6.2/src/main/java/currencyconverter/application/Main.java
 /Users/amberward/Desktop/Web_dev/Java/hello_world/Module_6.2/src/main/java/currencyconverter/dao/CurrencyDao.java
 /Users/amberward/Desktop/Web_dev/Java/hello_world/Module_6.2/src/main/java/currencyconverter/datasource/MariaDbConnection.java
+/Users/amberward/Desktop/Web_dev/Java/hello_world/Module_6.2/src/main/java/currencyconverter/datasource/MariaDbJpaConnection.java
 /Users/amberward/Desktop/Web_dev/Java/hello_world/Module_6.2/src/main/java/currencyconverter/entity/Currency.java

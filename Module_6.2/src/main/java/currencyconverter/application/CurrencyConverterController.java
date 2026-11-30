@@ -35,9 +35,13 @@ public class CurrencyConverterController {
             ArrayList<Currency> currencies = new ArrayList<>();
              e.printStackTrace();
             return currencies;
-
         }
     }
+
+    public void addCurrency(Currency currency){
+        currencyDao.addCurrency(currency);
+    }
+
     public double getExchangeRate(String abbreviation)throws SQLException {
             return currencyDao.getExchangeRate(abbreviation);
     }
