@@ -7,6 +7,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="Module_6.3" />
+        <module name="Module_8.3" />
         <module name="Module_6.2" />
       </profile>
     </annotationProcessing>
