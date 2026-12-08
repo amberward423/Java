@@ -1,7 +1,8 @@
 import java.util.ArrayList;
 import java.util.Comparator;
 
-public class Main {
+public class Main{
+
     public static void main(String[] args) {
         ArrayList<Person> people = new ArrayList<Person>();
         Person person = new Person("Amber", 25, "Atlanta");

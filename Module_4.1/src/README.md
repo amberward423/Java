@@ -19,14 +19,14 @@ The `reset()` method resets the calculator's stored total to zero. This allows t
 The `reset()` method resets the calculator's stored total to zero.
 
 **4. The getCurrentValue() method**
-The `getCurrentValue()` method returns the current value stored in the calculator. It does not modify the total; it simply allows another class, such as `Main`, to retrieve the result.
+The `getCurrentValue()` method returns the current value stored in the calculator. It does not modify the total; it simply allows another class, such as `Person`, to retrieve the result.
 /// MY edit (below)///
 The `getCurrentValue()` method gets the current value stored in the calculator.
 
-**5. The Main class**
-The `Main` class provides a temporary way to test the Calculator class. It creates a Calculator object, adds integers, retrieves the current total, and prints the result to the console.
+**5. The Person class**
+The `Person` class provides a temporary way to test the Calculator class. It creates a Calculator object, adds integers, retrieves the current total, and prints the result to the console.
 /// MY edit (below)///
-The `Main` is where the action happens. It is where the calculator is created and able to be used.
+The `Person` is where the action happens. It is where the calculator is created and able to be used.
 
 ### Conclusion
 The Calculator class demonstrates encapsulation by keeping its calculation value private and providing public methods to interact with it.
