@@ -9,6 +9,7 @@
         <module name="Module_6.3" />
         <module name="Module_8.2" />
         <module name="Module_8.3" />
+        <module name="Module_8.4" />
         <module name="Module_6.2" />
       </profile>
     </annotationProcessing>
